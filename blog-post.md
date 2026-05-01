@@ -10,6 +10,8 @@ This is a tutorial about those four ways. It's also a story about why "scraping 
 
 Run time: three minutes on your laptop. The full code is at the end.
 
+![The home page of the HTML-forms scraper. One input field, one button, a warning that each page of data costs exactly one button click.](./screenshots/01-home.png)
+
 ## What we're building
 
 A two-route Flask app:
@@ -20,6 +22,10 @@ A two-route Flask app:
 The setup is deliberately stupid. The point isn't the stupidity. The point is to walk every honest failure mode the manual scraper hits in production, and watch what each one costs.
 
 The safe demo site I'm using throughout this is books.toscrape.com. It has 1,000 books across 50 pages of pagination. The numbers in this post are real numbers from real test runs.
+
+![Page 1 of the scraper output: 20 books with titles and prices, a button-clicks counter showing 1, a books-collected counter showing 20.](./screenshots/02-page1.png)
+
+One click. Twenty books. So far so good. Now click again. And again. Watch the counter.
 
 ## Wall one: the site says no
 
@@ -81,6 +87,14 @@ Same target. Two universes. Numbers from a real run against books.toscrape.com:
 | Your dignity | GONE | INTACT |
 
 Same problem, different shape of code.
+
+After ten clicks, the manual scraper hands you a summary screen. The "your dignity" line is the comedy. It also happens to be true.
+
+![SCRAPE COMPLETE summary box: total button clicks 10, books extracted 200, pages crawled 10, javascript used 0, lines of python (client-side) 0, your dignity GONE in red. A button below offers to try the Zyte way.](./screenshots/03-complete.png)
+
+Now click "TRY THE ZYTE WAY" and watch the same target run through the API instead.
+
+![The /compare split-screen: HTML FORMS column shows 10 clicks, 200 products, dignity QUESTIONABLE. ZYTE API column shows 0 clicks, 20 products, 8321ms, 20 lines, dignity INTACT. Below is a list of 10 books pulled live from Zyte API.](./screenshots/04-compare.png)
 
 ## The 20-line version
 

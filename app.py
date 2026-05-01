@@ -140,7 +140,7 @@ def get_html_page(url):
     try:
         r = requests.get(url, headers=headers, timeout=10)
         r.raise_for_status()
-        return BeautifulSoup(r.text, "html.parser"), None
+        return BeautifulSoup(r.content, "html.parser"), None
     except requests.exceptions.HTTPError as e:
         return None, f"HTTP {e.response.status_code}: the site blocked the request. no proxy rotation. no ban management. just a wall."
     except requests.exceptions.ConnectionError:
