@@ -18,8 +18,8 @@ env/
 .env
 *.env
 
-# Recordings / screenshots — kept locally, not in the repo
+# macOS auto-named recordings / screenshots — kept locally, not in the repo
 *.mov
 *.mp4
-Screen Recording*
-Screenshot*
+/Screen Recording *
+/Screenshot 20*
