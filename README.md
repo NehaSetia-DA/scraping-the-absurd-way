@@ -1,3 +1,7 @@
+> **📦 This project has moved.** The canonical version now lives at
+> [zytelabs/scraping-the-absurd-way](https://github.com/zytelabs/scraping-the-absurd-way).
+> This repository is kept as an archive of the original work.
+
 # Scraping the absurd way
 
 A web scraper built entirely out of HTML `<form>` tags. No JavaScript. No client-side code. One button click per page.
